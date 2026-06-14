@@ -1,0 +1,36 @@
+[project]
+name = "graph-data-analysis"
+version = "0.1.0"
+description = "LangGraph multi-agent data analysis system with evidence-based reporting."
+requires-python = ">=3.11"
+dependencies = [
+    "pandas>=2.2",
+    "pydantic>=2.8",
+    "openpyxl>=3.1",
+    "langgraph>=0.2",
+    "langchain-core>=0.3",
+    "streamlit>=1.35",
+    "requests>=2.31",
+]
+
+[project.scripts]
+graph-data-analysis = "graph_data_analysis.cli:main"
+graph-data-analysis-workflow = "graph_data_analysis.workflow_cli:main"
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+]
+
+[build-system]
+requires = ["setuptools>=69", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src", "."]
+include = ["graph_data_analysis*", "llm*"]
+exclude = ["tests*", "test_data*", "outputs*"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
